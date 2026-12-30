@@ -1,21 +1,10 @@
-# Fourfold
-
-**Vermilion Pass** · A 2D elemental stick-figure fighting game for Windows and Android.
-
-![Fourfold gameplay](docs/Pursuit.png)
-
-## Download v1.1.1
-
-[Windows ZIP](https://github.com/theaipro/Fourfold/releases/download/v1.1.1/Fourfold-Windows.zip) · [Android APK](https://github.com/theaipro/Fourfold/releases/download/v1.1.1/Fourfold-Android-v1.1.1.apk) · [All releases](https://github.com/theaipro/Fourfold/releases)
-
-Extract the Windows ZIP and launch Fourfold.exe. On Android, install the APK from a trusted file source. Both players need the same version.
-
-**Online status:** local/direct friend rooms and self-hosted private hubs are supported; a public internet matchmaking service is not yet deployed. The next version is in development. This release is the locally tested v1.1.1 snapshot.
-
+# Fourfold · Vermilion Pass
 
 A 2D stick-figure martial arts game built in Godot 4.8 stable for Android and Windows x86-64. The two original fighters share one combat system with six techniques per element.
 
 ## Play
+
+[Download Fourfold 1.2.0 for Windows and Android](https://github.com/theaipro/Fourfold/releases/tag/v1.2.0).
 
 **Android** · Transfer **build/Fourfold.apk** to the phone, open it in Files and approve installation for that file source if prompted. Launch Fourfold in landscape. Choose **Training** for an idle rival or **Fight** for a CPU opponent. The [touch guide](docs/TOUCH.md) covers movement, all 24 techniques, defense and the lab controls.
 
@@ -23,7 +12,7 @@ A 2D stick-figure martial arts game built in Godot 4.8 stable for Android and Wi
 
 **Watch Duel** · An eight-second match plays from ordinary game inputs. Tap anywhere in the fight on Android or press a combat input on desktop to take over as Ink with health, positions and the combo intact.
 
-Open **build/Fourfold.exe** in this workspace. In the Windows ZIP, extract the folder first and open **Fourfold.exe**. Keep **Fourfold.pck** beside the executable. The older Game.exe in the development directory belongs to the blank setup check.
+Open **build/Fourfold.exe** in a development build. In the Windows ZIP, extract the folder first and open **Fourfold.exe**. Keep **Fourfold.pck** beside the executable.
 
 Use the mouse, arrow keys and Enter, or a controller D-pad and the bottom face button. Choose the format before starting a CPU fight or hosting a match. Escape opens the pause menu. Online simulation continues while the menu is open.
 
@@ -62,33 +51,28 @@ At midrange, a short hop and a full jump start alike. Release Jump early to land
 
 ## Playing with friends
 
-Use **1.1.1 on both devices**. A friend room works between Windows and Android. Choose 1v1, 2v2 or 3v3. An empty seat gets a CPU fighter.
+Both players need **Fourfold 1.2.0**. Choose **Play with Friends**.
 
-1. On the same Wi-Fi, open **Online → Direct**, set your name and format, then select **Create Friend Room**.
-2. Use **Copy Invite**. Send the full invite to your friend privately. If you have more than one network adapter, choose the address reachable from the other device. The invite looks like `192.168.1.24:32846#ABCDEF`.
-3. Your friend opens **Online → Direct**, pastes it under **Join a Friend** and chooses **Join Room**. The six-character code alone also works when LAN broadcasts can reach the host. Try the full invite if discovery fails. **Find LAN** searches for open matches.
-4. Choose sides in team rooms. Every guest uses **Ready Up**, then the host selects **Start Fight**. To continue the set, everyone votes **Rematch**. Health and terrain reset and the score carries over.
+1. Pick a format and choose **Create Room**. Tap **Copy Code** and send the six characters to your friend.
+2. Your friend types or pastes the code and selects **Join Room**. You can change sides in the lobby.
+3. Guests tap **Ready Up**. The host chooses **Start Fight**. Open slots are filled by CPU fighters.
+4. After a round, everyone votes **Rematch** to keep the score and start again.
 
-**Playing from separate networks** requires an address both players can reach, such as a shared private network or your own reachable hub. A direct host uses UDP 32846 and LAN discovery uses UDP 32847. Direct hosting ends when the host leaves. In a live round, a dropped client tries to reconnect and its seat is reserved for 20 seconds.
+**Internet rooms** use the hosted Fourfold service by default. The first request after an idle period can take up to 90 seconds. Wait for the code or use **Nearby Only** to host on the same Wi-Fi. Guests enter either kind of code on the same screen. **Quick Match** looks for another player who chose the same team size. A service interruption or exhausted free allowance can temporarily prevent online play. Nearby matches remain available.
 
-### Shared hub and Quick Match
+![Play with Friends](docs/Friend-Menu.png)
 
-For a same-PC test, start this from the extracted Windows folder in PowerShell.
+Lobby codes expire after ten minutes of waiting. If a code fails, check that it came from a current room and both players are on the same release. During a fight a disconnected player's seat is held for up to 20 seconds. A server restart ends its rooms. Keep your code private. Anyone with it can request an open seat.
 
-~~~powershell
-.\Fourfold.exe --headless --max-fps 75 -- --hub --local
-~~~
+[Release checks and screenshots](docs/QA-1.2.md) · [Movement and combat study](docs/PLAYTEST.md)
 
-Open **Online → Server** and enter **127.0.0.1:32845** on both local clients. For friends on separate devices, the operator can omit `--local` on a private host and give both players its reachable IPv4 address or hostname. Limit access to trusted players. The directory uses UDP 32845 and reserves the next eight UDP ports, 32846 through 32853, for independent rooms. The optional `--port=35240` moves the whole range. Run one of these modes.
+### For server operators
 
-- **Create Friend Room** and **Join Room** use a six-character code on the shared hub. A full invite also connects to the allocated room directly.
-- **Quick Match** pairs two players who chose the same team size on this hub. The other seats are CPU controlled.
-
-For command-line entry use `Fourfold.exe -- --name=Rowan --join=192.168.1.24:32846#ABCDEF`. The standalone dedicated mode remains available via `Fourfold.exe --headless -- --server --teams=3`. There is no hosted public service, account system, relay, automatic NAT traversal or direct host migration. Room codes control admission to casual matches. Physical gamepad behavior and adaptive triggers are unverified. Adaptive trigger output is unimplemented.
+The optional **Advanced** section supports a custom room service and direct connections. The default flow needs only the code. The secure web service proxies HTTPS and binary WebSockets to the same headless Godot simulation. A single instance hosts up to eight rooms in memory. Its internal ports stay on loopback. Run `python -B ops/verify_web.py <path-to-godot-console>` from the source root with the Python dependency listed in `ops/requirements.txt` to test the bridge locally. The Windows export also supports a private loopback ENet hub with `Fourfold.exe --headless -- --hub --local --port=35240`. Direct player-hosted rooms end when their host leaves.
 
 ## Development
 
-Open **Open Godot.cmd** in the original workspace or import project.godot in Godot 4.8 stable. The portable editor and its Windows and Android export templates are kept under .tools locally. The renderer uses Compatibility. On the development PC, Godot selected ANGLE and Direct3D 11.
+Import project.godot with Godot 4.8 stable and install matching export templates. The renderer uses Compatibility.
 
 - `touch.gd` tracks individual touch contacts and converts them to the shared combat inputs. `rush_fx.gd` draws speed lines and impact effects.
 - `sim.gd` owns the 60 Hz side-view simulation, attack data, defense, projectiles and terrain.
@@ -111,6 +95,8 @@ $g = '.\.tools\godot\Godot_v4.8-stable_win64_console.exe'
 & $g --headless --script pace_tests.gd
 & $g --headless --script sparring_tests.gd
 & $g --headless --script sync_tests.gd
+& $g --headless --script friends_tests.gd
+& $g --headless --script latency_tests.gd
 & $g --headless --script room_tests.gd
 & $g --headless --script hub_tests.gd
 & $g --headless --fixed-fps 60 --script touch_tests.gd -- --touch
@@ -124,4 +110,3 @@ python docs/package_atlas.py
 The atlas exporter uses a graphical window and writes into docs/sheets. Actual capture dimensions depend on the available screen. The packaging script uses PyMuPDF to add bookmarks and source links to the illustrated PDF and to package individual sheets. The PDF pages are rendered images. The editable drawings, text and motion poses live in the GDScript sources.
 
 The old 3D study and build prompt are historical references. The [2D study](docs/FIGHTING_IN_2D.md) and [style book](docs/Fourfold-Style-Book.pdf) supersede their camera, modeling and control proposals.
-

@@ -32,7 +32,7 @@ Hold down for Low or Sweep with the two attack buttons. Hold up for Feint or Thr
 
 Tap **Drills** beside **Lab +** to practice a short hop, fast-fall, defending against a dash and changing Earth into Air on contact. The lesson advances when you succeed. Tap **End** to return to free practice.
 
-Tap **Lab +** to reset the round, change CPU behavior, see hitboxes, toggle infinite chi, record or loop, change speed, hold or step a frame. Use the top-right pause control or Android Back to pause. Offline fights also pause on loss of focus. Resume explicitly to continue. Online matches stay live while the overlay is open. Returning sends neutral controls until you touch again. For friends, use **Online → Direct** on Wi-Fi or **Server** with the same shared hub address. See [room setup](../README.md#playing-with-friends).
+Tap **Lab +** to reset the round, change CPU behavior, see hitboxes, toggle infinite chi, record or loop, change speed, hold or step a frame. Use the top-right pause control or Android Back to pause. Offline fights also pause on loss of focus. Resume explicitly to continue. Online matches stay live while the overlay is open. Returning sends neutral controls until you touch again. For friends, open **Play with Friends**. One player taps **Create Room** and **Copy Code**. The other enters those six characters, taps **Join Room**, then **Ready Up**. The host taps **Start Fight**. See [room setup](../README.md#playing-with-friends).
 
 ## Layout decisions
 

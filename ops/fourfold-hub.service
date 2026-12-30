@@ -1,0 +1,32 @@
+[Unit]
+Description=Fourfold friends and matchmaking hub
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=4
+
+[Service]
+Type=exec
+DynamicUser=yes
+User=fourfold-hub
+StateDirectory=fourfold-hub
+Environment=HOME=/var/lib/fourfold-hub
+WorkingDirectory=/opt/fourfold
+# Loopback only until the operator approves the firewall and network binding.
+ExecStart=/opt/fourfold/godot --headless --max-fps 60 --main-pack /opt/fourfold/Fourfold.pck -- --hub --port=32845 --local
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

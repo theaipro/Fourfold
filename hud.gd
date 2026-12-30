@@ -110,7 +110,7 @@ func choose(id):
 			g.previous=g.screen
 			g.screen=id
 			if id=="online":
-				online.cached_address=""
+				online.reset_view()
 				g.status=""
 			c.message=""
 		"drill":
@@ -185,7 +185,7 @@ func _draw():
 		txt("V E R M I L I O N    P A S S",114,86,16,DARK,true)
 		txt("FOURFOLD",60,184,92,DARK,true)
 		for i in range(4): icon(i,Vector2(84+i*48,222),16,oxide if i==0 else DARK)
-		var titles=["FIGHT", "FORMAT", "TRAINING", "WATCH DUEL", "ONLINE", "STYLE BOOK", "CONTROLS", "QUIT"]
+		var titles=["FIGHT", "FORMAT", "TRAINING", "WATCH DUEL", "PLAY WITH FRIENDS", "STYLE BOOK", "CONTROLS", "QUIT"]
 		var ids=["fight","team","lab","watch","online","guide","settings","exit"]
 		for i in range(titles.size()):
 			var y=261+i*45
@@ -247,7 +247,7 @@ func mobile_home(g):
 	rect(start,35,30,4,RED)
 	txt("A S H    L A K E",start+44,44,17,DARK,true)
 	txt("FOURFOLD",start-5,122,74,DARK,true)
-	var menu=[["fight","FIGHT","VS CPU"],["team","FORMAT","%d V %d"%[g.teams,g.teams]],["lab","TRAINING",""],["watch","WATCH DUEL","JUMP IN"],["online","ONLINE",""],["settings","TOUCH GUIDE",""],["guide","STYLE BOOK","17 SHEETS"]]
+	var menu=[["fight","FIGHT","VS CPU"],["team","FORMAT","%d V %d"%[g.teams,g.teams]],["lab","TRAINING",""],["watch","WATCH DUEL","JUMP IN"],["online","PLAY WITH FRIENDS",""],["settings","TOUCH GUIDE",""],["guide","STYLE BOOK","17 SHEETS"]]
 	for i in range(menu.size()):
 		var y=153+i*74
 		var col=Color.WHITE if i==0 else DARK

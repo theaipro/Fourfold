@@ -30,6 +30,9 @@ var atlas=false
 var page_number=0
 var elapsed=0
 var proof=false
+var room_proof=false
+var proof_state=""
+var proof_wait=0
 var reel=false
 var demo=false
 var cinema=false
@@ -72,6 +75,7 @@ func _ready():
 			if arg.begins_with("--port="): hub_port=int(arg.get_slice("=",1))
 		hub=load("res://hub.gd").new()
 		add_child(hub)
+		hub.web_rooms="--web-rooms" in args
 		if not hub.setup(self,hub_port,"--local" in args): get_tree().quit(1)
 		return
 	net.local_only="--local" in args
@@ -105,6 +109,7 @@ func _ready():
 		reel=true
 		start(1,false)
 	if "--watch" in args: watch_duel()
+	room_proof="--room-proof" in args and OS.has_feature("windows")
 	if "--online" in args: screen="online"
 	if "--proof" in args:
 		proof=true
@@ -252,6 +257,12 @@ func back():
 		return
 	if screen=="online" and hud.online.edit_active():
 		hud.online.blur()
+		return
+	if screen=="online" and (net.mode!="offline" or net.reconnecting):
+		hud.online.action("net/cancel")
+		return
+	if screen=="online" and hud.online.advanced:
+		hud.online.action("net/simple")
 		return
 	if screen=="guide":
 		screen=previous
@@ -439,6 +450,24 @@ func _process(dt):
 		if s[2]<=0: stars.erase(s)
 	hud.visible=not (cinema and screen=="play" and sim.winner<0)
 	hud.queue_redraw()
+	if room_proof:
+		var stage=screen
+		if screen=="lobby":
+			stage="ready" if net.can_start() else ("joined" if net.labels.size()>1 else "room")
+		elif screen=="online":
+			if net.mode!="offline": stage=""
+			elif status!="": stage="notice"
+		elif screen=="play":
+			stage="result" if sim.winner>=0 else ("round"+str(net.round_id))
+		if proof_state!=stage:
+			proof_state=stage
+			proof_wait=4
+		elif proof_wait>0 and stage!="":
+			proof_wait-=1
+			if proof_wait==0:
+				var file=OS.get_executable_path().get_base_dir().path_join("proof-"+stage+".png")
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_png(file)
 	if proof and auto_ticks in [9,36,65,105]:
 		var num=auto_ticks
 		await RenderingServer.frame_post_draw

@@ -81,11 +81,13 @@ func check_flow():
 	if not check(hub.setup(null,35240,true),"Self-hosted directory"):
 		finish()
 		return
-	pc.net.request_room("CREATE",1)
+	pc.net.configured_endpoint=pc.net.hub_address
+	mobile.net.configured_endpoint=mobile.net.hub_address
+	pc.net.create_friends(1)
 	if not check(await until(func():return pc.screen=="lobby" and pc.net.token!=""),"Create room through hub"):
 		finish()
 		return
-	mobile.net.join_invite(pc.net.room_code.to_lower(),true)
+	mobile.net.join_friends(pc.net.room_code.to_lower())
 	if not check(await until(func():return mobile.net.token!="" and pc.net.labels.size()==2),"Join with six-character code"):
 		finish()
 		return

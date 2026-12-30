@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: fourfold-rooms
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: BIND_HOST
+        value: "0.0.0.0"
+      - key: EGRESS_LIMIT_BYTES
+        value: "2000000000"
+      - key: TRUST_PROXY
+        value: "0"

@@ -29,3 +29,5 @@ textures/vram_compression/import_etc2_astc=true
 [input_devices]
 pointing/emulate_mouse_from_touch.mobile=false
 
+[fourfold]
+friends/endpoint="https://fourfold-production-15809cb1.up.railway.app"

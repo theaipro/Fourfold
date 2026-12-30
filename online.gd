@@ -13,7 +13,9 @@ var g
 var n
 var player=LineEdit.new()
 var hub=LineEdit.new()
-var use_hub=false
+var advanced=false
+var direct=LineEdit.new()
+const Codes=preload("res://room_codes.gd")
 var fields=[]
 var cached_address=""
 var copy_until=0
@@ -25,12 +27,32 @@ func _init(hud):
 	n=g.net
 	h.add_child(player)
 	h.add_child(hub)
-	fields=[player,hub,h.entry]
-	field(player,Vector2(100,217),445,14,"Fighter name",n.nickname)
-	field(hub,Vector2(681,217),500,100,"Hub address or host:port",n.hub_address)
-	field(h.entry,Vector2(681,342),367,120,"Room code or full invite","")
+	h.add_child(direct)
+	fields=[player,hub,h.entry,direct]
+	field(player,Vector2(883,74),296,14,"Fighter name",n.nickname)
+	field(hub,Vector2(100,260),480,100,"Custom server address",n.hub_address)
+	field(direct,Vector2(684,260),496,120,"Direct invite or IP:port","")
+	field(h.entry,Vector2(687,290),349,12,"Room code","")
+	h.entry.add_theme_font_size_override("font_size",30)
+	h.entry.alignment=HORIZONTAL_ALIGNMENT_CENTER
+	h.entry.text_changed.connect(func(_value):
+		if g.screen=="online" and n.mode=="offline": g.status="")
 	player.text_submitted.connect(func(_value): blur())
-	hub.text_submitted.connect(func(_value): blur())
+	hub.text_submitted.connect(func(_value): action("net/apply"))
+	direct.text_submitted.connect(func(_value): action("net/connect"))
+
+func reset_view():
+	blur()
+	cached_address=""
+	copy_until=0
+	advanced=false
+	h.entry.text=""
+	hub.text=n.hub_address
+	player.text=n.nickname
+	direct.text=""
+
+func wants_service():
+	return n.service()!=""
 
 func field(node,p,w,limit,hint,value):
 	node.position=p
@@ -75,56 +97,81 @@ func touch_field(p):
 	return false
 
 func visible_fields(active):
+	active=active and n.mode=="offline" and not n.reconnecting
 	player.visible=active
-	hub.visible=active and use_hub
-	h.entry.visible=active
+	hub.visible=active and advanced
+	direct.visible=active and advanced
+	h.entry.visible=active and not advanced
 
 func action(id):
 	if not id.begins_with("net/"): return false
 	var a=id.trim_prefix("net/")
 	blur()
 	if g.screen=="online":
-		n.save_profile(player.text,hub.text)
-		player.text=n.nickname
 		if a!="cancel" and (n.mode!="offline" or n.reconnecting): return true
+		if a not in ["cancel","paste","format"]:
+			n.save_profile(player.text,n.hub_address)
+			player.text=n.nickname
 	match a:
-		"friends","hub":
-			use_hub=a=="hub"
+		"advanced","simple":
+			advanced=a=="advanced"
+			hub.text=n.hub_address
+			g.status=""
+		"apply":
+			if n.split_address(hub.text,32845).is_empty() and not n.valid_web(hub.text):
+				g.status="Enter a server address or select Reset."
+				return true
+			n.use_custom=true
+			n.save_profile(player.text,hub.text)
+			advanced=false
+			g.status=""
+		"clear":
+			n.use_custom=false
+			n.save_profile(player.text,"")
+			hub.text=""
+			advanced=false
 			g.status=""
 		"format": g.teams=g.teams%3+1
 		"paste":
 			if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
-				h.entry.text=DisplayServer.clipboard_get().strip_edges().left(120)
-				g.status="Invite pasted." if not h.entry.text.is_empty() else "Clipboard is empty."
-		"join": n.join_invite(h.entry.text,use_hub)
-		"private":
-			if use_hub: n.request_room("CREATE",g.teams)
-			else: n.host(g.teams,false,n.new_code())
+				var key=Codes.normalize(DisplayServer.clipboard_get())
+				if Codes.valid(key):
+					h.entry.text=key
+					g.status=""
+				else: g.status="Copy a six-character room code first."
+			else: g.status="Type the six characters from your friend."
+		"join":
+			h.entry.text=Codes.normalize(h.entry.text)
+			if h.entry.text.is_empty(): h.entry.grab_focus()
+			n.join_friends(h.entry.text)
+		"private": n.create_friends(g.teams)
+		"local": n.create_friends(g.teams,true)
+		"connect": n.join_invite(direct.text,false)
 		"open": n.host(g.teams)
 		"find": n.search(g.teams)
-		"quick": n.request_room("QUICK",g.teams)
+		"quick": n.request_room("QUICK",g.teams,"-",n.service())
 		"cancel":
 			n.close()
-			g.status="Search canceled."
+			g.status=""
 		"copy":
-			DisplayServer.clipboard_set(n.invite())
-			g.status="Full invite copied."
-			copy_until=Time.get_ticks_msec()+1700
+			var value=n.room_code if n.room_code!="" else n.invite()
+			if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+				DisplayServer.clipboard_set(value)
+				copy_until=Time.get_ticks_msec()+2000
+			else: g.status="Share the six characters above."
 		"address":
 			n.address_index+=1
 			cached_address=n.invite()
 		"start":
 			if n.can_start(): n.choose("start")
-			else: g.status="Wait for another fighter to join and ready up."
+			else: g.status="Wait for your friend to ready up."
 		"ready","side","rematch","concede":
 			n.choose(a)
 			if a=="concede": g.screen="play"
 		"leave":
-			n.close()
 			g.home()
 			g.screen="online"
-			h.entry.text=""
-			cached_address=""
+			reset_view()
 	h.focus=0
 	return true
 
@@ -141,59 +188,67 @@ func option(key,label,x,y,w,primary=false,selected=false):
 
 func menu():
 	var busy=n.mode!="offline" or n.reconnecting
-	h.txt("FOURFOLD    /    ONLINE",101,68,17,TEAL,true)
-	h.txt("FIGHT FRIENDS",97,138,55,PAPER,true)
-	h.rect(100,163,1081,2,RULE)
+	h.rect(100,53,28,4,RED)
+	h.txt("FOURFOLD     /     ASH LAKE",143,62,16,TEAL,true)
+	h.txt("ADVANCED" if advanced else "PLAY WITH FRIENDS",97,137,53,PAPER,true)
+	h.rect(100,165,1080,2,RULE)
 	if busy:
-		visible_fields(false)
-		h.center("CONNECTING",640,301,34,PAPER)
-		h.txt(g.status,214,364,21,TEAL,true,HORIZONTAL_ALIGNMENT_CENTER,852)
-		option("cancel","CANCEL",485,435,310)
+		h.txt(g.status,135,343,32,PAPER,true,HORIZONTAL_ALIGNMENT_CENTER,1010)
+		option("cancel","CANCEL",500,420,280)
 		return
-	option("friends","DIRECT",681,78,242,false,not use_hub)
-	option("hub","SERVER",938,78,243,false,use_hub)
-	h.txt("YOUR NAME",100,202,17,SUB,true)
-	h.txt("MATCH FORMAT",100,323,17,SUB,true)
-	option("format","%d   V   %d      /      CHANGE"%[g.teams,g.teams],100,342,445)
-	option("private","CREATE FRIEND ROOM",100,429,445,true)
-	if use_hub: option("quick","QUICK MATCH",100,502,445)
+	h.txt("YOUR NAME",884,60,16,SUB,true)
+	h.rect(633,217,1,236,RULE)
+	if advanced:
+		h.txt("CUSTOM SERVER",100,229,23,TEAL,true)
+		h.txt("DIRECT CONNECT",684,229,23,GOLD,true)
+		option("apply","USE SERVER",100,338,315,true)
+		option("clear","RESET",428,338,152)
+		option("connect","CONNECT",684,338,496,true)
+		option("open","OPEN LAN",684,414,233)
+		option("find","FIND LAN",935,414,245)
+		h.txt("Optional. Both players must use the same server.",100,450,18,SUB)
+		option("simple","BACK",100,605,204)
 	else:
-		option("open","OPEN LAN",100,502,215)
-		option("find","FIND LAN",330,502,215)
-	h.rect(609,194,1,368,RULE)
-	if use_hub: h.txt("SHARED HUB",681,202,17,SUB,true)
-	else:
-		h.txt("PLAY ON THE SAME WI-FI",681,210,21,TEAL,true)
-		h.txt("Create a room and share its six-character code.",681,246,19,PAPER)
-		h.txt("A full invite also works with a reachable host.",681,275,19,SUB)
-	h.txt("JOIN A FRIEND",681,323,17,SUB,true)
-	option("paste","PASTE",1061,342,120)
-	option("join","JOIN ROOM",681,429,500,true)
-	if use_hub:
-		h.txt("Use the same hub address as your friend.",681,532,19,SUB)
-		h.txt("Quick Match pairs two players by format.",681,558,19,SUB)
-	else:
-		h.txt("Playing from different networks?",681,532,19,GOLD,true)
-		h.txt("Select Server to use a shared hub.",681,558,19,SUB)
-	h.rect(100,587,1081,1,RULE)
-	option("home","BACK",100,609,185)
-	h.txt(g.status,315,647,19,GOLD,true)
+		h.txt("HOST A FIGHT",100,237,26,TEAL,true)
+		h.txt("JOIN A FRIEND",687,237,26,GOLD,true)
+		h.txt("Choose sides after your friend joins.",100,273,18,SUB)
+		h.txt("Enter the six characters they shared.",687,273,18,SUB)
+		option("private","CREATE ROOM",100,375,480,true)
+		option("join","JOIN ROOM",687,375,493,true)
+		option("format","%d   V   %d       /       CHANGE FORMAT"%[g.teams,g.teams],100,290,480)
+		option("paste","PASTE",1048,290,132)
+		option("home","BACK",100,605,176)
+		option("advanced","ADVANCED",980,605,200)
+		if wants_service():
+			option("quick","QUICK MATCH",295,605,234)
+			option("local","NEARBY ONLY",546,605,224)
+	h.rect(100,570,1080,1,RULE)
+	if g.status!="":
+		h.txt(g.status,100,531,21,GOLD,true,HORIZONTAL_ALIGNMENT_CENTER,1080)
+	elif not advanced:
+		var help="Create a room, then send your friend the code." if wants_service() else "Nearby play    /    Connect both devices to the same Wi-Fi."
+		h.txt(help,100,531,21,SUB,false,HORIZONTAL_ALIGNMENT_CENTER,1080)
+
 
 func lobby():
 	var captain=g.me==n.leader
 	var key=n.room_code
 	var who=n.labels
-	if g.status=="Full invite copied." and Time.get_ticks_msec()>copy_until: g.status=""
-	if cached_address=="":
+	var copied=Time.get_ticks_msec()<copy_until
+	if key=="" and cached_address=="":
 		cached_address=n.invite()
 		multiple=n.mode=="host" and n.addresses().size()>1
 	h.txt("FOURFOLD    /    %d V %d"%[g.sim.size,g.sim.size],101,67,18,TEAL,true)
 	h.txt("QUICK MATCH" if n.quick else ("FRIEND ROOM" if key!="" else "OPEN ROOM"),97,135,53,PAPER,true)
 	if not n.quick:
-		h.txt("ROOM CODE" if key!="" else "LAN ADDRESS",690,62,16,SUB,true)
-		h.txt(key if key!="" else cached_address,687,110,39 if key!="" else 22,GOLD,true)
-		h.txt(cached_address.get_slice("#",0) if key!="" else "",690,141,17,SUB)
-		option("copy","COPY INVITE",965,69,216,true)
+		var caption="ROOM CODE"
+		if n.lobby_until>0 and n.start_at==0:
+			var sec=maxi(0,ceili((n.lobby_until-Time.get_ticks_msec())/1000.0))
+			caption+="    /    %d:%02d"%[int(sec/60),sec%60]
+		h.txt(caption if key!="" else "LAN ADDRESS",677,59,16,SUB,true)
+		h.txt(key if key!="" else cached_address,674,127,56 if key!="" else 20,GOLD,true)
+		option("copy","COPIED" if copied else ("COPY CODE" if key!="" else "COPY INVITE"),940,72,241,true)
+
 	h.rect(100,170,1081,2,RULE)
 	for team in [0,1]:
 		var x=100+team*560
@@ -211,11 +266,13 @@ func lobby():
 			h.txt(state,x+375,y+37,16,SUB if state in ["WAITING","CPU"] else col,true,HORIZONTAL_ALIGNMENT_RIGHT,124)
 	var message="Open seats go to CPU fighters."
 	if n.quick: message="Searching for an opponent…"
-	elif who.size()<2: message="Share your invite to bring in a second fighter."
+	elif who.size()<2: message="Send your friend the room code."
 	elif not n.can_start(): message="Waiting for every guest to ready up."
 	elif captain: message="Everyone is ready. Start when you like."
 	else: message="Ready. Waiting for the host to start."
-	if g.status!="" and (who.size()<2 or g.status=="Full invite copied."): message=g.status
+	if key=="" and who.size()<2: message="Waiting for a second fighter."
+	if copied: message="Code copied. Send it to your friend." if key!="" else "Invite copied."
+	elif g.status!="" and who.size()<2: message=g.status
 	if n.start_at>0: message="Fight in %d…"%maxi(1,ceili((n.start_at-Time.get_ticks_msec())/1000.0))
 	h.txt(message,100,510,22,GOLD,true)
 	h.rect(100,546,1081,1,RULE)
@@ -223,7 +280,7 @@ func lobby():
 		if captain: option("start","START FIGHT",100,586,280,true)
 		else: option("ready","UNREADY" if n.readies.get(g.me,false) else "READY UP",100,586,280,true)
 		if g.sim.size>1: option("side","SWITCH SIDE",398,586,230)
-		if multiple: option("address","CHANGE IP",644,586,235)
+		if key=="" and multiple: option("address","CHANGE IP",644,586,235)
 	option("leave","LEAVE ROOM",933,586,248)
 
 func results():

@@ -3,3 +3,15 @@
 /build/
 /export_credentials.cfg
 /.codex-attachments/
+/.env
+/.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+/ops/*claude*
+/ops/*.jsonl
+/ops/*.log
+__pycache__/
+*.pyc
