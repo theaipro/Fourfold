@@ -1,0 +1,671 @@
+=== Baseline movement ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+first 5 speeds [6.8, 6.8, 6.8, 6.8, 6.8] traverse 6 units=53 coast=0.0
+backdash into buffered jump tick=13
+air travel over 6 ticks after release 0.0
+heavy whiff dash tick=[19]
+hop hold=3 drop=99 apex=2.557 peak tick=26 land=52
+hop hold=90 drop=99 apex=2.557 peak tick=26 land=52
+hop hold=90 drop=18 apex=2.557 peak tick=26 land=52
+pursuit [7, 20, 29, 35, 49] damage=199
+hold light contacts [5, 16, 30, 45, 54, 60, 74] damage=230
+simulation us per tick 190.462666666667
+
+=== Baseline graphical movement, 1152x648 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8431)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2125)
+
+CAPTURE Rooms 0
+GAME position (-0.536667, 2.195556)
+CAPTURE Hop 0
+CAPTURE Lab 0
+FRAME micros median=72700 p95=121848
+
+=== Revised graphical movement, 1152x648 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8431)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2125)
+
+CAPTURE Rooms 0
+GAME position (0.772333, 1.156111)
+CAPTURE Hop 0
+CAPTURE Lab 0
+FRAME micros median=15160 p95=39130
+
+=== Idle lab before draw optimization ===
+FRAME 45 median=69585 p95=74254 us CPU=72381 calls=241.0 primitives=18317.0
+
+=== Idle lab after draw optimization ===
+FRAME 45 median=14025 p95=16772 us CPU=16381 calls=125.0 primitives=4257.0
+
+=== pace_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+first 5 speeds [4.8, 8.5, 8.5, 8.5, 8.5] traverse 6 units=43 coast=0.04
+backdash into buffered jump tick=8
+air travel over 6 ticks after release 0.724
+heavy whiff dash tick=[26]
+hop hold=3 drop=99 apex=1.177 peak tick=14 land=29
+hop hold=90 drop=99 apex=2.71 peak tick=24 land=47
+hop hold=90 drop=18 apex=2.527 peak tick=18 land=27
+pursuit [7, 20, 29, 35, 49] damage=199
+hold light contacts [5, 16, 30, 45, 54, 60, 74] damage=230
+simulation us per tick 235.34
+PASS Quicker traversal
+PASS Tap and hold reach distinct arcs
+PASS Down lands earlier
+
+=== tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+  light tick 5 hits 1 damage 35 state Hitstun height 0.0
+  light tick 16 hits 2 damage 71 state Hitstun height 0.0
+  earth tick 30 hits 3 damage 123 state Hitstun height 0.0
+  air tick 44 hits 4 damage 154 state Hitstun height 1.30000019073486
+  fire tick 57 hits 5 damage 214 state Knockdown height 1.87222230434418
+PASS Earth pursuit and Fire slam
+  water tick 10 hits 1 damage 38 state Hitstun height 0.0
+  light tick 22 hits 2 damage 69 state Hitstun height 0.0
+  light tick 33 hits 3 damage 101 state Hitstun height 0.0
+PASS Water confirm into cross
+PASS Parry
+PASS Block heavy
+PASS Hitstun escape
+PASS Dash cancel
+PASS Boulder breaks cover
+PASS Fireball and burn
+PASS Water ward
+PASS High jab misses crouch
+PASS Sweep beats standing guard
+PASS Low guard stops sweep
+PASS Inside throw beats block
+PASS Feint branches on frame five
+PASS Air changes sides
+PASS Do not enclose an opponent
+PASS Temporary wall on clear ground
+PASS Water reflection returns fireball
+PASS All 24 techniques enter and complete
+PASS CPU 1v1 round concludes
+PASS CPU 2v2 round concludes
+PASS CPU 3v3 round concludes
+Failures []
+
+=== motion_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Motion validation: 191330 checks, 56 contact samples, 80 held ticks, 0 failures
+
+=== lab_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Use -- --server to start a match server.
+started training 4
+PASS quarter speed
+PASS freeze
+PASS step with queued attack
+PASS hold first active frame
+PASS resume
+
+=== pursuit_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Five contact ticks [7, 20, 29, 35, 49]
+PASS Crossover ends facing the opponent
+PASS One slam shockwave on landing
+PASS Rush and crossing consume 30 chi
+PASS Release stops at launcher
+PASS Guard stops pursuit
+PASS Escape breaks attack lock
+PASS Cannot pursue without chi
+PASS Rush stops at cover
+PASS Free parry counter at zero starting chi
+PASS Heavy skips two air hits
+PASS Fire replaces the air flurry
+PASS Close string has seven hits and a hard end
+PASS Rehearsal reproduces every event and end state
+Pursuit tests 14 failures 0
+
+=== balance_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Held Light (contacts, damage, opener, repeats): [[7, 230, "jab", 0], [7, 162, "jab", 1], [1, 14, "jab", 2]]
+PASS A fresh held Light keeps all seven contacts
+PASS Linked attacks never conceal a repeated opener
+PASS Third held Light cannot start another string
+PASS Repeat damage [35, 25, 14]
+PASS Feints and deliberate misses do not reset reads
+PASS A connecting new opener restores full damage
+PASS Low can be read as well
+PASS A read expires after disengaging
+PASS The same move regains full strength after expiry
+PASS Repeated forward dashes stop launching [5, 5, 1]
+PASS Repeated pressure costs the defender less guard
+PASS Held front guard counters the third read
+PASS The defender can convert a read into an aerial counter
+PASS Holding guard reflects repeated fireballs back into their owner
+PASS A fully read hook cannot drag or trap
+PASS Protected action window after a read
+PASS The window allows an immediate answer
+PASS Fresh throws still beat passive guard
+PASS Fresh lows still beat high guard
+PASS First tap opens parry
+PASS Rapid retaps block without restarting parry
+PASS Timed guard regains parry
+PASS No free escape against an ordinary first hit
+PASS Repeat opens a free break even on cooldown
+PASS Buffered free escape consumes the opportunity without spending chi
+PASS Fifth contact grants a break during a fresh Light chain
+PASS A zero-chi break cuts off the final two hits
+PASS Unused break windows do not carry into neutral
+PASS One elemental hit gives no weaving reward
+PASS Earth to Air restores 18 guard
+PASS Air to Fire restores guard while preserving the 75-chi cost
+PASS Weave feedback expires
+PASS Unrelated single hits cannot farm a weave bonus
+PASS An assist opens Break and scales damage immediately
+PASS A fourth team hit ends the combo and blocks a fifth
+PASS Team pressure clears on recovery
+PASS One area strike on two rivals counts as a single opener
+Balance tests 37 failures 0
+
+=== sparring_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS No passive spawn damage in format 1
+PASS No passive spawn damage in format 2
+PASS No passive spawn damage in format 3
+PASS Water cast douses existing burn
+PASS Timed hook catches a travelling fireball
+PASS Timed vortex reverses a projectile
+PASS Earth brace stops a rush
+PASS Fire dive reaches a grounded opponent
+PASS Buffered second jump on landing
+PASS light vs mix 1v1 hp 0/557 peak 249 chain 5 assist 0 reversals 14 ticks 1039
+PASS No solo spam win light side 0
+PASS light vs mix 1v1 hp 0/529 peak 195 chain 5 assist 0 reversals 18 ticks 1110
+PASS No solo spam win light side 1
+PASS heavy vs mix 1v1 hp 0/662 peak 249 chain 6 assist 0 reversals 12 ticks 781
+PASS No solo spam win heavy side 0
+PASS heavy vs mix 1v1 hp 0/194 peak 175 chain 4 assist 0 reversals 32 ticks 1478
+PASS No solo spam win heavy side 1
+PASS dash vs mix 1v1 hp 0/870 peak 249 chain 5 assist 0 reversals 3 ticks 1005
+PASS No solo spam win dash side 0
+PASS dash vs mix 1v1 hp 0/867 peak 253 chain 7 assist 0 reversals 2 ticks 1052
+PASS No solo spam win dash side 1
+PASS water vs mix 1v1 hp 0/827 peak 253 chain 7 assist 0 reversals 9 ticks 883
+PASS No solo spam win water side 0
+PASS water vs mix 1v1 hp 0/867 peak 218 chain 7 assist 0 reversals 10 ticks 840
+PASS No solo spam win water side 1
+PASS air vs mix 1v1 hp 0/743 peak 215 chain 5 assist 0 reversals 11 ticks 951
+PASS No solo spam win air side 0
+PASS air vs mix 1v1 hp 0/901 peak 249 chain 7 assist 0 reversals 8 ticks 874
+PASS No solo spam win air side 1
+PASS earth vs mix 1v1 hp 0/763 peak 249 chain 7 assist 0 reversals 11 ticks 747
+PASS No solo spam win earth side 0
+PASS earth vs mix 1v1 hp 0/893 peak 253 chain 7 assist 0 reversals 2 ticks 699
+PASS No solo spam win earth side 1
+PASS fire vs mix 1v1 hp 0/656 peak 253 chain 7 assist 0 reversals 5 ticks 788
+PASS No solo spam win fire side 0
+PASS fire vs mix 1v1 hp 0/740 peak 249 chain 5 assist 0 reversals 6 ticks 832
+PASS No solo spam win fire side 1
+PASS zone vs mix 1v1 hp 0/681 peak 249 chain 5 assist 0 reversals 12 ticks 1005
+PASS No solo spam win zone side 0
+PASS zone vs mix 1v1 hp 0/558 peak 249 chain 5 assist 0 reversals 8 ticks 1052
+PASS No solo spam win zone side 1
+PASS jump vs mix 1v1 hp 0/1000 peak 249 chain 5 assist 0 reversals 0 ticks 1099
+PASS jump vs mix 1v1 hp 0/1000 peak 249 chain 5 assist 0 reversals 0 ticks 971
+PASS pressure vs mix 1v1 hp 0/312 peak 199 chain 5 assist 0 reversals 18 ticks 1028
+PASS pressure vs mix 1v1 hp 162/0 peak 207 chain 4 assist 0 reversals 9 ticks 951
+PASS guard vs mix 1v1 hp 0/1000 peak 249 chain 7 assist 0 reversals 0 ticks 929
+PASS guard vs mix 1v1 hp 0/1000 peak 253 chain 7 assist 0 reversals 0 ticks 826
+PASS pressure vs guard 1v1 hp 1000/0 peak 221 chain 4 assist 0 reversals 0 ticks 689
+PASS zone vs guard 1v1 hp 493/1000 peak 72 chain 1 assist 0 reversals 0 ticks 1800
+PASS light vs mix 1v1 hp 0/385 peak 215 chain 5 assist 0 reversals 23 ticks 1427
+PASS dash vs mix 1v1 hp 0/931 peak 249 chain 5 assist 0 reversals 2 ticks 859
+PASS pressure vs mix 2v2 hp 0/31 peak 199 chain 5 assist 4 reversals 18 ticks 1187
+PASS dash vs mix 3v3 hp 0/823 peak 249 chain 6 assist 4 reversals 13 ticks 1000
+PASS mix vs mix 3v3 hp 304/0 peak 249 chain 5 assist 4 reversals 31 ticks 1052
+Sparring tests 54 failures 0
+
+=== matchup ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+offset=0 fire/fire quick=[true, true] hp=0/480 longest=5 peak=249 winner=1
+offset=0 fire/fire quick=[false, true] hp=724/0 longest=5 peak=219 winner=0
+offset=0 fire/fire quick=[true, false] hp=0/81 longest=5 peak=200 winner=1
+offset=0 fire/water quick=[true, true] hp=0/388 longest=5 peak=196 winner=1
+offset=0 fire/water quick=[false, true] hp=774/0 longest=5 peak=249 winner=0
+offset=0 fire/water quick=[true, false] hp=201/0 longest=5 peak=200 winner=0
+offset=0 fire/air quick=[true, true] hp=0/352 longest=5 peak=249 winner=1
+offset=0 fire/air quick=[false, true] hp=536/0 longest=5 peak=249 winner=0
+offset=0 fire/air quick=[true, false] hp=0/22 longest=5 peak=202 winner=1
+offset=0 fire/earth quick=[true, true] hp=0/539 longest=5 peak=249 winner=1
+offset=0 fire/earth quick=[false, true] hp=315/0 longest=7 peak=303 winner=0
+offset=0 fire/earth quick=[true, false] hp=0/39 longest=5 peak=249 winner=1
+offset=0 water/fire quick=[true, true] hp=0/176 longest=5 peak=249 winner=1
+offset=0 water/fire quick=[false, true] hp=356/0 longest=5 peak=249 winner=0
+offset=0 water/fire quick=[true, false] hp=0/110 longest=7 peak=177 winner=1
+offset=0 water/water quick=[true, true] hp=0/515 longest=5 peak=207 winner=1
+offset=0 water/water quick=[false, true] hp=0/1 longest=7 peak=239 winner=1
+offset=0 water/water quick=[true, false] hp=0/423 longest=7 peak=249 winner=1
+offset=0 water/air quick=[true, true] hp=0/626 longest=5 peak=249 winner=1
+offset=0 water/air quick=[false, true] hp=73/0 longest=5 peak=249 winner=0
+offset=0 water/air quick=[true, false] hp=0/449 longest=7 peak=249 winner=1
+offset=0 water/earth quick=[true, true] hp=0/675 longest=5 peak=249 winner=1
+offset=0 water/earth quick=[false, true] hp=234/0 longest=6 peak=249 winner=0
+offset=0 water/earth quick=[true, false] hp=0/154 longest=6 peak=231 winner=1
+offset=0 air/fire quick=[true, true] hp=0/544 longest=5 peak=198 winner=1
+offset=0 air/fire quick=[false, true] hp=174/0 longest=5 peak=249 winner=0
+offset=0 air/fire quick=[true, false] hp=0/685 longest=6 peak=207 winner=1
+offset=0 air/water quick=[true, true] hp=0/494 longest=5 peak=249 winner=1
+offset=0 air/water quick=[false, true] hp=117/0 longest=5 peak=249 winner=0
+offset=0 air/water quick=[true, false] hp=0/136 longest=6 peak=210 winner=1
+offset=0 air/air quick=[true, true] hp=0/556 longest=5 peak=249 winner=1
+offset=0 air/air quick=[false, true] hp=224/0 longest=5 peak=172 winner=0
+offset=0 air/air quick=[true, false] hp=0/187 longest=6 peak=249 winner=1
+offset=0 air/earth quick=[true, true] hp=0/624 longest=5 peak=249 winner=1
+offset=0 air/earth quick=[false, true] hp=200/0 longest=5 peak=249 winner=0
+offset=0 air/earth quick=[true, false] hp=0/40 longest=6 peak=249 winner=1
+offset=0 earth/fire quick=[true, true] hp=0/477 longest=5 peak=249 winner=1
+offset=0 earth/fire quick=[false, true] hp=0/291 longest=6 peak=249 winner=1
+offset=0 earth/fire quick=[true, false] hp=0/487 longest=5 peak=222 winner=1
+offset=0 earth/water quick=[true, true] hp=0/782 longest=5 peak=175 winner=1
+offset=0 earth/water quick=[false, true] hp=207/0 longest=6 peak=259 winner=0
+offset=0 earth/water quick=[true, false] hp=0/94 longest=5 peak=249 winner=1
+offset=0 earth/air quick=[true, true] hp=0/360 longest=5 peak=249 winner=1
+offset=0 earth/air quick=[false, true] hp=0/347 longest=5 peak=249 winner=1
+offset=0 earth/air quick=[true, false] hp=0/27 longest=5 peak=249 winner=1
+offset=0 earth/earth quick=[true, true] hp=0/356 longest=5 peak=249 winner=1
+offset=0 earth/earth quick=[false, true] hp=0/156 longest=7 peak=249 winner=1
+offset=0 earth/earth quick=[true, false] hp=0/539 longest=5 peak=249 winner=1
+offset=1 fire/fire quick=[true, true] hp=605/0 longest=5 peak=249 winner=0
+offset=1 fire/fire quick=[false, true] hp=0/139 longest=5 peak=200 winner=1
+offset=1 fire/fire quick=[true, false] hp=0/773 longest=5 peak=219 winner=1
+offset=1 fire/water quick=[true, true] hp=622/0 longest=5 peak=214 winner=0
+offset=1 fire/water quick=[false, true] hp=269/0 longest=5 peak=185 winner=0
+offset=1 fire/water quick=[true, false] hp=16/0 longest=6 peak=203 winner=0
+offset=1 fire/air quick=[true, true] hp=500/0 longest=5 peak=207 winner=0
+offset=1 fire/air quick=[false, true] hp=312/0 longest=6 peak=207 winner=0
+offset=1 fire/air quick=[true, false] hp=0/116 longest=5 peak=249 winner=1
+offset=1 fire/earth quick=[true, true] hp=671/0 longest=5 peak=249 winner=0
+offset=1 fire/earth quick=[false, true] hp=487/0 longest=5 peak=222 winner=0
+offset=1 fire/earth quick=[true, false] hp=130/0 longest=6 peak=249 winner=0
+offset=1 water/fire quick=[true, true] hp=194/0 longest=5 peak=249 winner=0
+offset=1 water/fire quick=[false, true] hp=0/136 longest=5 peak=200 winner=1
+offset=1 water/fire quick=[true, false] hp=0/774 longest=5 peak=249 winner=1
+offset=1 water/water quick=[true, true] hp=696/0 longest=5 peak=249 winner=0
+offset=1 water/water quick=[false, true] hp=441/0 longest=7 peak=249 winner=0
+offset=1 water/water quick=[true, false] hp=282/0 longest=6 peak=249 winner=0
+offset=1 water/air quick=[true, true] hp=582/0 longest=5 peak=183 winner=0
+offset=1 water/air quick=[false, true] hp=656/0 longest=6 peak=189 winner=0
+offset=1 water/air quick=[true, false] hp=0/66 longest=7 peak=249 winner=1
+offset=1 water/earth quick=[true, true] hp=593/0 longest=5 peak=249 winner=0
+offset=1 water/earth quick=[false, true] hp=57/0 longest=5 peak=249 winner=0
+offset=1 water/earth quick=[true, false] hp=0/267 longest=5 peak=223 winner=1
+offset=1 air/fire quick=[true, true] hp=274/0 longest=5 peak=249 winner=0
+offset=1 air/fire quick=[false, true] hp=33/0 longest=5 peak=202 winner=0
+offset=1 air/fire quick=[true, false] hp=0/289 longest=5 peak=249 winner=1
+offset=1 air/water quick=[true, true] hp=540/0 longest=5 peak=249 winner=0
+offset=1 air/water quick=[false, true] hp=42/0 longest=6 peak=249 winner=0
+offset=1 air/water quick=[true, false] hp=6/0 longest=5 peak=249 winner=0
+offset=1 air/air quick=[true, true] hp=556/0 longest=5 peak=249 winner=0
+offset=1 air/air quick=[false, true] hp=187/0 longest=6 peak=249 winner=0
+offset=1 air/air quick=[true, false] hp=0/357 longest=5 peak=196 winner=1
+offset=1 air/earth quick=[true, true] hp=769/0 longest=5 peak=249 winner=0
+offset=1 air/earth quick=[false, true] hp=27/0 longest=5 peak=249 winner=0
+offset=1 air/earth quick=[true, false] hp=370/0 longest=5 peak=249 winner=0
+offset=1 earth/fire quick=[true, true] hp=379/0 longest=5 peak=249 winner=0
+offset=1 earth/fire quick=[false, true] hp=193/0 longest=5 peak=249 winner=0
+offset=1 earth/fire quick=[true, false] hp=0/322 longest=7 peak=303 winner=1
+offset=1 earth/water quick=[true, true] hp=811/0 longest=5 peak=249 winner=0
+offset=1 earth/water quick=[false, true] hp=414/0 longest=6 peak=231 winner=0
+offset=1 earth/water quick=[true, false] hp=153/0 longest=7 peak=249 winner=0
+offset=1 earth/air quick=[true, true] hp=593/0 longest=5 peak=249 winner=0
+offset=1 earth/air quick=[false, true] hp=40/0 longest=6 peak=249 winner=0
+offset=1 earth/air quick=[true, false] hp=0/200 longest=5 peak=249 winner=1
+offset=1 earth/earth quick=[true, true] hp=421/0 longest=5 peak=249 winner=0
+offset=1 earth/earth quick=[false, true] hp=539/0 longest=5 peak=249 winner=0
+offset=1 earth/earth quick=[true, false] hp=156/0 longest=7 peak=249 winner=0
+Matchup probes 96 completed wins { "fire": 29, "water": 19, "air": 27, "earth": 21 } failures 0
+
+=== sync_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Bounded compensation for input 0
+PASS Present position misses a retreat
+PASS Bounded compensation for input 4
+PASS Four ticks of melee history catch the retreat
+PASS Bounded compensation for input 99
+PASS Current invulnerability beats a past hit
+PASS Local input advances before acknowledgment
+PASS Correction replays only four unacknowledged inputs
+PASS Full acknowledgment leaves no drift
+PASS Late snapshots and previous-round data discarded
+PASS Missing motion packets release stale movement and guard
+Sync tests 11 failures 0
+
+=== room_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+HOST_READY 35390 size=2
+PASS Wrong invite rejected
+PASS Rejected peer has no fighter
+SEATED 1
+CLIENT_SEAT 1
+PASS Direct invite connects through ENet
+PASS Named opposing seats, correct format
+PASS Cannot start without guest consent
+PASS Can play together against CPU
+PASS Can return to opposing side
+PASS Both participants ready
+PASS Both see countdown
+ROUND_STARTED 1
+ROUND_JOINED 1
+PASS Direct match delivers snapshots
+HUB_READY UDP 35240 rooms 35241-35248
+PASS Self-hosted directory
+HOST_READY 35241 size=1
+SEATED 0
+CLIENT_SEAT 0
+PASS Create room through hub
+SEATED 1
+CLIENT_SEAT 1
+PASS Join with six-character code
+ROUND_STARTED 1
+ROUND_JOINED 1
+ROUND_JOINED 1
+PASS Friends start on same server tick stream
+PASS Remote Water lands on both clients
+PASS Repeat indicator replicated tier 1
+SNAPSHOT 120 fighters=2 bytes=331 hp=935/1000
+SNAPSHOT 120 fighters=2 bytes=331 hp=935/1000
+PASS Repeat indicator replicated tier 2
+PASS Health matches authoritative simulation
+PASS Shared result and score
+PASS One vote cannot restart
+ROUND_STARTED 2
+ROUND_JOINED 2
+ROUND_JOINED 2
+PASS Two votes start round two
+PASS Reset health, keep set score
+SEATED 1
+CLIENT_SEAT 1
+PASS Reconnect obtains fresh ticket
+PASS Reconnect restores seat and score
+ROOM_CLOSED 35241
+Room tests 24 failures 0
+
+=== hub_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+HUB_READY UDP 35440 rooms 35441-35448
+PASS Bind UDP directory
+PASS Reject unknown code over UDP
+HOST_READY 35441 size=1
+PASS Six-character invite
+PASS Datagram retry returns the same invite
+PASS Code selects creator's format
+PASS Do not overbook a duel during handshakes
+HOST_READY 35442 size=1
+HOST_READY 35443 size=1
+HOST_READY 35444 size=3
+PASS Two requests share a public match, separate from friends
+PASS Separate formats and simultaneous pairs
+PASS Isolated multiplayer and simulation state
+PASS Ignore invalid request FF3|x|CREATE|99|-
+PASS Ignore invalid request FF3|x|OTHER|1|-
+PASS Ignore invalid request FF3||CREATE|1|-
+PASS Ignore invalid request FF3|a|CREATE|1|extra|part
+HOST_READY 35445 size=2
+HOST_READY 35446 size=2
+HOST_READY 35447 size=2
+HOST_READY 35448 size=2
+PASS Room cap
+PASS Unused reservations released
+ROOM_CLOSED 35443
+ROOM_CLOSED 35444
+ROOM_CLOSED 35445
+ROOM_CLOSED 35446
+ROOM_CLOSED 35447
+ROOM_CLOSED 35448
+PASS Empty rooms expire
+SEATED 0
+SEATED 0
+CLIENT_SEAT 0
+CLIENT_SEAT 0
+SEATED 1
+CLIENT_SEAT 1
+ROUND_STARTED 1
+ROUND_JOINED 1
+ROUND_JOINED 1
+PASS Friend lobby stays idle while another room plays
+PASS Two human seats start a quick fight
+PASS Server snapshots arrive on both clients
+PASS No mid-round directory joins
+PASS Water hit simulated by host and replicated to both clients
+PASS No damage or tick leakage into private fight
+PASS Occupied rooms survive idle cleanup
+ROOM_CLOSED 35441
+ROOM_CLOSED 35442
+PASS Released rooms return to the pool
+HOST_READY 35441 size=1
+PASS First port can be reused
+ROOM_CLOSED 35441
+Hub tests 25 failures 0
+
+=== touch_tests ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Safe area and separated buttons (1280.0, 720.0)
+PASS Dash slide through meteor (1280.0, 720.0)
+PASS Release both pointers
+PASS Safe area and separated buttons (1600.0, 720.0)
+PASS Dash slide through meteor (1600.0, 720.0)
+PASS Release both pointers
+PASS Safe area and separated buttons (1560.0, 720.0)
+PASS Dash slide through meteor (1560.0, 720.0)
+PASS Release both pointers
+PASS Safe area and separated buttons (1280.0, 960.0)
+PASS Dash slide through meteor (1280.0, 960.0)
+PASS Release both pointers
+PASS Safe area and separated buttons (1280.0, 800.0)
+PASS Dash slide through meteor (1280.0, 800.0)
+PASS Release both pointers
+PASS Cast fire
+PASS Cast water
+PASS Cast air
+PASS Cast earth
+PASS Cast blast
+PASS Cast ward
+PASS Cast vortex
+PASS Cast boulder
+PASS Cast jet
+PASS Cast undertow
+PASS Cast slip
+PASS Cast brace
+PASS Cast breath
+PASS Cast ice
+PASS Cast shear
+PASS Cast wall
+PASS Cast palm
+PASS Cast ride
+PASS Cast push
+PASS Cast quarry
+PASS Cast vent
+PASS Cast turn
+PASS Cast wind
+PASS Cast ridge
+PASS Charged fire reaches simulation
+PASS Charged earth reaches simulation
+PASS Guard with held movement
+PASS Parry window
+PASS Continuous guard
+PASS Background interrupts three pointers
+PASS Offline simulation stays paused
+PASS Resume neutral
+PASS Tap shorter than one frame
+PASS Canceled pointer
+PASS Crouch plus light
+PASS Up plus heavy
+PASS Solo aim toggle
+PASS Tap pause
+PASS Team target change
+PASS Third opponent reachable in 3v3
+PASS Break from hitstun
+PASS Touch elemental cancel into Fire
+PASS Take over a live duel
+PASS Start drills through touch UI
+PASS Drill 1 short hop
+PASS Drill 2 fast fall with two fingers
+PASS Drill 3 block the rush
+PASS Drill 4 chain Earth into Air
+PASS Return to free training
+Touch tests 64 failures 0
+
+=== touch-960x540 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8431)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2125)
+
+PASS Touch guide
+PASS Tap training
+PASS Visible feet 0
+PASS Visible feet 1
+PASS Two live touch IDs
+PASS Launcher to aerial cross
+PASS Five contacts from one swipe
+PASS Pause in flight
+PASS Resume after touch
+PASS Lab panel
+PASS Lab reset
+PASS 3v3 via touch menu
+PASS 3v3 retarget
+Screen test 13 failures 0
+
+=== touch-1024x768 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8431)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2125)
+
+PASS Touch guide
+PASS Tap training
+PASS Visible feet 0
+PASS Visible feet 1
+PASS Two live touch IDs
+PASS Launcher to aerial cross
+PASS Five contacts from one swipe
+PASS Pause in flight
+PASS Resume after touch
+PASS Lab panel
+PASS Lab reset
+PASS 3v3 via touch menu
+PASS 3v3 retarget
+Screen test 13 failures 0
+
+=== touch-1200x540 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8431)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2125)
+
+PASS Touch guide
+CAPTURE Guide 0
+PASS Tap training
+PASS Visible feet 0
+PASS Visible feet 1
+CAPTURE Stance 0
+PASS Two live touch IDs
+PASS Launcher to aerial cross
+CAPTURE Pursuit 0
+PASS Five contacts from one swipe
+CAPTURE Meteor 0
+PASS Pause in flight
+PASS Resume after touch
+PASS Lab panel
+CAPTURE Lab 0
+PASS Lab reset
+PASS 3v3 via touch menu
+PASS 3v3 retarget
+Screen test 13 failures 0
+
+=== Packaged Windows capture ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8431)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2125)
+
+CHECK 9 0
+CHECK 36 0
+CHECK 65 0
+CHECK 105 0
+
+=== release ===
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Fourfold Local, O=Fourfold, C=EG
+
+package: name='com.fourfold.ashlake' versionCode='3' versionName='1.1.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+
+=== install-final ===
+Performing Streamed Install
+Success
+
+=== apk-launch ===
+Starting: Intent { cmp=com.fourfold.ashlake/com.godot.game.GodotAppLauncher }
+Status: ok
+Activity: com.fourfold.ashlake/com.godot.game.GodotAppLauncher
+ThisTime: 3090
+TotalTime: 3090
+WaitTime: 3192
+Complete
+
+=== installed-version ===
+versionName=1.1.1
+
+=== crossplay-release ===
+12-30 04:42:40.787  3354  3381 I godot   : CLIENT_SEAT 0
+12-30 04:43:27.036  3354  3381 I godot   : ROUND_JOINED 1
+12-30 04:43:29.151  3354  3381 I godot   : SNAPSHOT 120 fighters=2 bytes=223 hp=1000/1000
+12-30 04:43:31.470  3354  3381 I godot   : SNAPSHOT 240 fighters=2 bytes=223 hp=1000/1000
+12-30 04:43:33.024  3354  3381 I godot   : SNAPSHOT 360 fighters=2 bytes=421 hp=1000/867
+12-30 04:43:36.413  3354  3381 I godot   : SNAPSHOT 480 fighters=2 bytes=410 hp=1000/867
+12-30 04:43:37.000  3354  3381 I godot   : SNAPSHOT 600 fighters=2 bytes=388 hp=1000/867
+12-30 04:43:39.248  3354  3381 I godot   : SNAPSHOT 720 fighters=2 bytes=388 hp=1000/867
+12-30 04:43:41.099  3354  3381 I godot   : SNAPSHOT 840 fighters=2 bytes=388 hp=1000/867
+12-30 04:43:43.147  3354  3381 I godot   : SNAPSHOT 960 fighters=2 bytes=471 hp=962/867
+12-30 04:43:45.198  3354  3381 I godot   : SNAPSHOT 1080 fighters=2 bytes=458 hp=962/867
+12-30 04:43:47.380  3354  3381 I godot   : SNAPSHOT 1200 fighters=2 bytes=459 hp=962/867
+12-30 04:43:49.043  3354  3381 I godot   : SNAPSHOT 1320 fighters=2 bytes=461 hp=962/867
+12-30 04:43:51.130  3354  3381 I godot   : SNAPSHOT 1440 fighters=2 bytes=461 hp=962/867
+12-30 04:43:59.112  3354  3381 I godot   : ROUND_JOINED 2
+12-30 04:44:00.862  3354  3381 I godot   : SNAPSHOT 120 fighters=2 bytes=223 hp=1000/1000
+12-30 04:44:02.885  3354  3381 I godot   : SNAPSHOT 240 fighters=2 bytes=223 hp=1000/1000
+12-30 04:44:05.270  3354  3381 I godot   : SNAPSHOT 360 fighters=2 bytes=225 hp=1000/1000
+12-30 04:44:07.123  3354  3381 I godot   : SNAPSHOT 480 fighters=2 bytes=225 hp=1000/1000
+
+=== crossplay-team ===
+12-30 04:45:19.069  4246  4269 I godot   : CLIENT_SEAT 1
+12-30 04:45:51.143  4246  4269 I godot   : ROUND_JOINED 1
+12-30 04:45:53.756  4246  4269 I godot   : SNAPSHOT 120 fighters=4 bytes=643 hp=840/1000
+12-30 04:45:58.225  4246  4269 I godot   : SNAPSHOT 240 fighters=4 bytes=684 hp=580/1000
+12-30 04:46:02.431  4246  4269 I godot   : SNAPSHOT 480 fighters=4 bytes=642 hp=273/1000
+
