@@ -1,0 +1,23 @@
+name: Public FF4 duel
+on:
+  push:
+    branches: [qa/ff4-public-duel]
+permissions: {}
+jobs:
+  guest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Join the short-lived automated test room on a separate network
+        shell: bash
+        run: |
+          set -eu
+          engine=Godot_v4.8-stable_linux.x86_64
+          curl -fsSL --retry 2 "https://github.com/godotengine/godot/releases/download/4.8-stable/$engine.zip" -o godot.zip
+          echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  godot.zip" | sha256sum -c -
+          unzip -q godot.zip
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/theaipro/Fourfold/a1daf588bd7ae1e96ee7711b5d06b0d835c4f983/Fourfold.pck" -o Fourfold.pck
+          echo "2a2f90971da3e57a28d750790917e4d61bade3e512f5ab4367d943c2e1fc33c4  Fourfold.pck" | sha256sum -c -
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/theaipro/Fourfold/$GITHUB_SHA/cross_network.gd" -o guest.gd
+          "./$engine" --headless --max-fps 100 --main-pack Fourfold.pck --script "$PWD/guest.gd" -- "https://fourfold-production-15809cb1.up.railway.app" XBUFX8 >guest.log 2>&1 || { grep -E '^(PASS|Notice|HEALTH|Room tests|SCRIPT ERROR:)' guest.log || true; exit 1; }
+          grep -E '^(PASS|Notice|HEALTH|Room tests)' guest.log
